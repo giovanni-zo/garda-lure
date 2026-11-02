@@ -1,0 +1,23 @@
+/* The illustrated perch badge shares the header with its readable wordmark. */
+.brand-lockup{display:flex;align-items:center;gap:16px;min-width:0}
+.brand-mark{width:88px;height:88px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 4px 5px #174e6420)}
+.brand-copy{min-width:0}
+header .top-actions{flex:0 0 auto}
+@media(max-width:650px){
+ header .hero{gap:10px;padding:14px 16px}
+ .brand-lockup{gap:9px;flex:1}
+ .brand-mark{width:66px;height:66px}
+ header h1{font-size:25px;white-space:nowrap}
+ .brand-copy .pill{font-size:10px;line-height:1.4}
+ .brand-copy .pillrow{margin-top:4px}
+ header .top-actions{gap:5px}
+ header .top-actions button{font-size:11px;padding:9px 12px}
+}
+@media(max-width:359px){
+ header .hero{padding:12px;gap:8px}
+ .brand-mark{width:52px;height:52px}
+ .brand-lockup{gap:7px}
+ header h1{font-size:22px}
+ header .top-actions button{padding:8px 9px;font-size:10px}
+ .brand-copy .pill{font-size:9px}
+}

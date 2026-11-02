@@ -1,0 +1,12 @@
+# Garda Lure perch badge · 2 November 2026
+
+Final artwork generated with the built-in image generation tool and revised to match the requested upright, open-mouth fish pose. The original low-poly perch supplied species/style; the Garda lake preview supplied geography. The Bass Pro fish was used as a pose reference only ([reference image](https://www.fulfil.io/static/images/integrations/trading-partners/bass-pro-shops.webp)).
+
+The transparent square master is retained locally at `assets/branding/perch-garda-master.png`. The deployed header uses its 256 × 256 export. Platform icons use proportional exports on the pale blue app background, with safe padding for masks. The accessible Garda Lure heading stays beside the text-free mark. Export resizing does not alter the illustration.
+
+## Final revision prompt
+
+Edit the Garda Lure badge in image 1. Image 2 is ONLY a reference for the fish's dynamic pose and silhouette, NOT its lettering or drawing style. The user specifically wants the fish posed like the Bass Pro Shops fish in image 2 rather than the horizontal side-on perch in image 1.
+REPLACE the horizontal fish with a boldly curved, almost upright leaping EUROPEAN PERCH. Put its bent body along the LEFT side of the badge, tail curling DOWN and back to the lower left, head high in the upper-left / center, muzzle pointing up and toward the right. Show a huge expressive OPEN MOUTH with a clearly separated upper jaw and projecting lower jaw, a dark mouth interior, and a slightly three-quarter view into the mouth, just as the reference pose. The dynamic raised head, big open mouth, foreshortened arched torso and low tail are the essential changes.
+Keep perch species markings: olive-gold back, cream belly, distinct broad dark vertical bars, raised spiny dorsal fin, orange-red lower fins and tail, golden eye. Stylized strong chunky shapes, crisp flat triangular low-poly facets matching image 1. Do not produce a bass, a flat engraving, or a side-on horizontal fish. The fish should occupy roughly the left half and center, breaking outside the oval a little, leaving the right half of the background visible.
+KEEP the attractive faceted turquoise Lake Garda and alpine mountains behind the fish, thin warm ivory/golden oval framing, square canvas and transparent outside. Let the Lake Garda scenery show prominently on the right. Original Garda Lure emblem; absolutely no text, no letters, no Bass Pro words, no watermarks, no mockup. Entire logo must fit comfortably within image boundaries.
