@@ -1,0 +1,101 @@
+/* Garda Lure 10.7 theme: palette taken from the lake (deep water, shallows, Limone lemons, olives, terracotta roofs).
+   Loaded last: it overrides colors and readability of the older layered stylesheets without touching layout. */
+:root{
+  --ink:#0f2d40;--muted:#46606f;--soft:#6a8291;
+  --lake:#0d6585;--lake-deep:#0a3f58;--shallow:#1aa3a0;--shallow-soft:#dff3f1;
+  --lemon:#f2c230;--lemon-soft:#fff6d6;--olive:#5d7a2e;--olive-soft:#eaf1dc;
+  --terra:#b8562f;--terra-soft:#fbe9e0;
+  --surface:#ffffffe6;--surface-2:#f6faf9;--border:#d6e3e6;--accent:var(--lake);
+  --shadow:0 1px 2px #0f2d400d,0 8px 24px #0f2d4012;
+}
+html{background:#eef4f3}
+body{color:var(--ink);background:radial-gradient(ellipse at 0% 0%,#d8eeee 0,transparent 50%),radial-gradient(ellipse at 100% 30%,#e4efe1 0,transparent 45%),linear-gradient(170deg,#f4f8f7,#e9f1f1 55%,#e2ecee);background-attachment:fixed}
+body:before{opacity:.35}
+
+/* Header and navigation */
+header{background:#ffffffb8;border-bottom:1px solid var(--border)}
+header h1{color:var(--lake-deep)}
+.pill{color:var(--muted)!important}
+.top-actions button{background:#fff;border:1px solid var(--border);color:var(--lake);box-shadow:var(--shadow)}
+.top-actions button:hover{border-color:var(--lake)}
+.simple-nav{background:#ffffffc7;border:1px solid var(--border);box-shadow:var(--shadow)}
+.simple-nav button{color:var(--muted);font-size:13px}
+.simple-nav button:hover{color:var(--lake-deep)}
+.simple-nav button[aria-current=page]{background:var(--lake);color:#fff;box-shadow:0 3px 10px #0d658540}
+
+/* Form panel */
+.controls{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.controls label,.flow-group label{color:var(--muted);font-size:12px}
+.flow-group{border-top:1px solid var(--border)}
+.flow-group h3,.flow-heading h2{color:var(--ink)}
+.eyebrow{color:var(--shallow);font-size:10px;font-weight:700}
+.controls input,.controls select,#detailSize,#typeSearch,.ranking-filters select{background:var(--surface-2)!important;border:1px solid var(--border);color:var(--ink);font-size:14px}
+.controls input:hover,.controls select:hover{border-color:#a9c4cc}
+.controls input[type=range],.controls input[type=checkbox]{accent-color:var(--lake)}
+.input-value,.range-val{color:var(--lake);font-size:12px}
+.toggleline{color:var(--muted)}
+.controls input:focus-visible,.controls select:focus-visible,button:focus-visible,#detailSize:focus-visible{outline:3px solid #1aa3a080}
+
+/* Scenario hero */
+.spot-overview{background:radial-gradient(ellipse at 85% 0%,#1aa3a066,transparent 60%),linear-gradient(125deg,var(--lake-deep),var(--lake) 70%);border:0;box-shadow:0 12px 32px #0a3f5833}
+.spot-overview .eyebrow{color:#bfe9e6}
+.spot-chips span{background:#ffffff1f;border:1px solid #ffffff38;color:#fff;font-size:11px}
+.spot-chips span:last-child{background:var(--lemon);border-color:var(--lemon);color:var(--lake-deep);font-weight:700}
+
+/* Weather */
+.weather-overview{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.weather-heading h2{color:var(--ink)}
+.weather-metrics>div{border-right:1px solid var(--border)}
+.weather-metrics span{color:var(--muted);font-size:11px}
+.weather-metrics strong{color:var(--ink)}
+.weather-metrics small,.weather-message{color:var(--soft);font-size:11px}
+.weather-message.is-error{color:var(--terra)}
+.source-chip{background:var(--shallow-soft);border:1px solid #bfe3df;color:#0d6b68;font-size:11px}
+.weather-actions button{background:#fff;border:1px solid var(--border);color:var(--lake)}
+
+/* Recommendation cards */
+.result-heading h2{color:var(--ink)}
+.water-color{color:var(--muted);font-size:11px}
+.simple-choice{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.simple-choice:hover{transform:translateY(-2px);box-shadow:0 2px 4px #0f2d4012,0 14px 32px #0f2d401c}
+.simple-choice:first-child{border:2px solid var(--lemon);box-shadow:0 0 0 4px #f2c23026,var(--shadow)}
+.simple-choice:first-child .choice-topline span:first-child{background:var(--lemon);color:var(--lake-deep);padding:4px 10px;border-radius:999px;font-weight:700}
+.choice-topline span:first-child{color:var(--lake);font-size:11px;font-weight:650}
+.lure-art{background:radial-gradient(ellipse at 50% 62%,#1aa3a01f,transparent 70%)}
+.type-title{color:var(--ink)}
+.lure-numbers span{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);font-size:11px}
+.retrieve-line{color:var(--muted);font-size:12px}
+.choice-footer{border-color:var(--border)}
+.color-dot{color:var(--muted);font-size:11px}
+.detail-link{color:var(--lake);font-size:11px;font-weight:650}
+
+/* Score badge: olive = strong, lake = good, terracotta = weak */
+.score-badge{background:#e3f0f4;color:var(--lake);border:1px solid #c6dde5}
+.score-badge small{color:var(--soft);font-size:10px}
+.score-badge.high{background:var(--olive-soft);color:var(--olive);border-color:#cfdeb6}
+.score-badge.low{background:var(--terra-soft);color:var(--terra);border-color:#f0cdbd}
+
+/* Ranking table */
+.ranking-filters{background:var(--surface-2);border:1px solid var(--border)}
+.ranking-filters label{color:var(--muted);font-size:11px}
+.ranking-scroll{background:var(--surface);border:1px solid var(--border);border-top:0}
+.modern-ranking th{color:var(--muted);background:var(--surface-2);font-size:10px}
+.modern-ranking td{border-top:1px solid var(--border)}
+.modern-ranking tbody tr:hover{background:#f0f7f7}
+
+/* Catalog and detail */
+.type-tile{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.type-tile:hover{background:#fff;border-color:#a9c4cc}
+.type-tile strong{color:var(--ink)}
+.type-tile>span,.size-strip small{color:var(--muted);font-size:11px}
+.size-strip span{background:var(--surface-2);border:1px solid var(--border);color:var(--lake);font-size:10px}
+.type-detail{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.type-detail h2,.type-detail h3{color:var(--ink)}
+.type-detail p,.type-detail label,.score-breakdown>div{color:var(--muted);font-size:12px}
+.score-breakdown meter{accent-color:var(--shallow)}
+.compatibility-warning{color:var(--terra)!important;background:var(--terra-soft)}
+
+/* Floating jump button */
+@media(max-width:950px){.jump-advice:not([hidden]){background:var(--lake-deep);box-shadow:0 10px 28px #0a3f5866}.jump-advice:focus-visible{outline-color:var(--lemon)}}
+
+@media(prefers-contrast:more){:root{--muted:#2c4452;--soft:#3d5664;--border:#8fb0ba}}

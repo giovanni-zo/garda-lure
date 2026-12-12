@@ -1,0 +1,24 @@
+{
+ "model": "v7: nearshore profile from Copernicus land slope + OSM shore types, basin envelope from published depths",
+ "verticalExaggeration": 2.0,
+ "origin": [
+  10.69,
+  45.66
+ ],
+ "scaleKmPerDegree": [
+  77.80319141452006,
+  111.32
+ ],
+ "units": "1 unit = 1 km",
+ "lakebedVertices": 22472,
+ "lakebedTriangles": 39234,
+ "terrainVertices": 30997,
+ "terrainTriangles": 50144,
+ "glbBytes": 3970060,
+ "sources": {
+  "coast": "OpenStreetMap relation 8569, ODbL",
+  "terrain": "Copernicus DEM GLO-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the EU and ESA",
+  "shoreFeatures": "OpenStreetMap contributors, ODbL",
+  "depth": "model, not survey (see docs/map-sources.md)"
+ }
+}

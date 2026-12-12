@@ -102,6 +102,13 @@
       h.layer='fascia alta e passaggio del pesce foraggio';
       if(!['harbor','river'].includes(inp.structure))h.distance=Math.max(h.distance,inp.clarity>=7?40:30);
     }
+    // Water temperature moves fish vertically far more than the base model allowed (it shifted depth by ~1 m all year).
+    const wt=+inp.waterTemp,band=(lo,hi,frac=.45)=>{h.rangeMin=Math.max(h.rangeMin,lo);h.rangeMax=Math.max(h.rangeMax,hi);h.depth=h.rangeMin+(h.rangeMax-h.rangeMin)*frac;};
+    if(inp.target==='bass'&&wt<12){const k=clamp((12-wt)/5,0,1);band(1.5+3.5*k,4+6*k);h.distance=Math.max(h.distance,15+10*k);h.layer='scalini e fondali più profondi: con acqua fredda il black bass scende e rallenta';}
+    if(inp.target==='trout'&&wt>=18){const k=clamp((wt-18)/6,0,1);band(5+7*k,10+15*k,.35);h.distance=Math.max(h.distance,40);h.layer='sotto il termoclino: con superficie calda la trota sta profonda, spesso fuori portata da riva';}
+    if(inp.target==='perch'&&wt>=21&&midday&&inp.clarity>=7&&!edge&&!lower&&inp.fishActivity!=='active'){band(2,7,.5);h.layer='sassaia più profonda e ombra nelle ore di sole';}
+    if(inp.target==='asp'&&wt<10){const k=clamp((10-wt)/4,0,1);band(1+2*k,3+4*k);h.layer='strato medio e scalini: con acqua fredda l’aspio lascia la superficie';}
+    if(inp.target==='chub'&&wt<10){const k=clamp((10-wt)/4,0,1);band(.6+.9*k,2+1.5*k);h.layer='porti, ridossi e acqua più calma: con il freddo il cavedano si abbassa';}
     if(inp.target==='zander' && inp.hour>8 && inp.hour<18){h.rangeMin=Math.max(h.rangeMin,4);h.rangeMax=Math.max(h.rangeMax,10);h.depth=(h.rangeMin+h.rangeMax)/2;}
     if(inp.bottomDepth>0){h.rangeMax=Math.min(h.rangeMax,inp.bottomDepth);h.rangeMin=Math.min(h.rangeMin,h.rangeMax);h.depth=Math.min(h.depth,h.rangeMax);}
     h.rangeMin=+clamp(h.rangeMin,.1,30).toFixed(1);h.rangeMax=+clamp(h.rangeMax,h.rangeMin,30).toFixed(1);h.depth=+clamp(h.depth,h.rangeMin,h.rangeMax).toFixed(1);
@@ -220,6 +227,15 @@
       ? .20*species+.12*sf+.18*a.depth+.10*castFit+.12*st+.20*technique+.05*visibility+.03*wind
       : .25*species+.12*sf+.20*a.depth+.12*castFit+.13*st+.09*style+.06*visibility+.03*wind);
     total*=Math.sqrt(a.depth)*Math.pow(reach,1.5)*(a.rod?1:.25);
+    // Very shallow water from shore (known bottom or target layer under ~1.5 m, e.g. Sirmione or Peschiera flats):
+    // bottom rigs and heavy metal snag and spook fish; surface, floating and weightless presentations fit.
+    const floor=inp.bottomDepth>0?inp.bottomDepth:Infinity,shallow=Math.min(floor,+inp.depth>0?+inp.depth:floor);
+    if(shallow<1.6){
+      const k=clamp((1.6-shallow)/1.1,0,1),rig=l.rigTechnique;
+      const bad=['dropshot','carolina','jig'].includes(rig)||['spintail','blade bait','vertical jig','spoon','lipless vibration','deep crank','deep jerkbait','sinking jerkbait','sinking minnow'].includes(l.cat)||(+l.runMin||0)>shallow+.3;
+      const good=['weightless','wacky','texas'].includes(rig)||['topwater','buzzbait','floating minnow','spinner','spinnerbait','chatterbait'].includes(l.cat)||(l.cat==='crankbait'&&(+l.runMax||9)<=shallow+.8);
+      if(bad)total*=1-.38*k;else if(good)total+=7*k;
+    }
     const prey=inp.forage||'auto';
     if(prey==='craw'&&l.cat==='soft creature')total+=3;
     if(['perch','baitfish'].includes(prey)&&['soft shad','soft swimbait','glide swimbait','floating minnow','sinking minnow','jointed minnow','suspending jerkbait','sinking jerkbait'].includes(l.cat))total+=2;
