@@ -1,40 +1,33 @@
-# Garda Lure Simulator Ultimate - PWA online
+# Pubblicare Garda Lure
 
-Questo pacchetto e' pronto per GitHub Pages, Netlify o Vercel.
+L'app è statica: basta un hosting HTTPS (GitHub Pages, Netlify, Vercel).
+Il file `.nojekyll` evita trasformazioni Jekyll su GitHub Pages.
 
-## File principali
+## GitHub Pages
 
-- index.html: il simulatore completo.
-- manifest.webmanifest: rende l'app installabile come PWA.
-- sw.js: cache offline di base e aggiornamento automatico del file HTML.
-- icons/: icone app.
-- .nojekyll: evita trasformazioni Jekyll su GitHub Pages.
+1. Nel repository: Settings → Pages.
+2. Source: Deploy from a branch · Branch: `main` · Folder: `/ (root)`.
+3. Dopo 1–3 minuti l'app è online su `https://<utente>.github.io/garda-lure/`.
 
-## Metodo consigliato: GitHub Pages
+Ogni push su `main` pubblica la nuova versione.
 
-1. Crea un account GitHub o accedi.
-2. Crea un nuovo repository pubblico, per esempio `garda-lure-simulator`.
-3. Carica tutti i file di questa cartella nella root del repository.
-4. Vai in Settings -> Pages.
-5. Source: Deploy from a branch.
-6. Branch: main, folder: /root.
-7. Salva. Dopo circa 1-3 minuti avrai un link pubblico.
+## Aggiornamenti e cache offline
 
-## Aggiornare l'app
+`sw.js` usa network-first per la pagina e cache-first (con aggiornamento in
+background) per gli altri file. Quando modifichi un file in `assets/`:
 
-Per aggiornare:
+1. aggiorna il suo `?v=` in `index.html` e nella lista `APP_SHELL` di `sw.js`;
+2. aggiungi a `APP_SHELL` ogni nuovo file necessario offline;
+3. cambia `CACHE_NAME` in `sw.js`, così le vecchie cache vengono eliminate.
 
-1. sostituisci `index.html` con la nuova versione;
-2. fai commit/upload su GitHub;
-3. GitHub Pages pubblica automaticamente la nuova versione.
+## Prima di pubblicare
 
-Il service worker usa una strategia network-first per `index.html`, quindi quando l'utente apre l'app online vede la versione nuova. Se cambi anche manifest, icone o service worker, modifica `CACHE_NAME` in `sw.js`, per esempio da `garda-lure-pwa-v1` a `garda-lure-pwa-v2`.
+```
+for t in tests/*.mjs; do node "$t" || exit 1; done
+python3 tests/geography.py
+```
 
 ## Installazione sul telefono
 
-- Android/Chrome: apri il link, menu browser, Aggiungi a schermata Home o Installa app.
-- iPhone/Safari: apri il link, Condividi, Aggiungi alla schermata Home.
-
-## Prossimo step opzionale
-
-Aggiungere GPS + meteo live: posizione browser + chiamata API meteo, poi auto-impostazione di vento, pressione, nuvole, aria e spot piu' vicino.
+- Android/Chrome: menu → Installa app / Aggiungi a schermata Home.
+- iPhone/Safari: Condividi → Aggiungi alla schermata Home.

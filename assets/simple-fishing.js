@@ -57,7 +57,7 @@ function art(l,inp,cls='',override=null){
  return `<div class="lure-art palette-${c.key} ${cls}">${image}</div>`;
 }
 function colorLabel(c){return `<span class="color-dot" style="--swatch:linear-gradient(135deg,${c.top} 0 48%,${c.belly} 48% 84%,${c.accent} 84%)">${c.label}</span>`;}
-function scoreBadge(s){return `<span class="score-badge ${s.total<45?'low':''}" aria-label="Compatibilità ${Math.round(s.total)} su 100"><strong>${Math.round(s.total)}</strong><small>/100</small></span>`;}
+function scoreBadge(s){return `<span class="score-badge ${s.total>=85?'high':s.total<70?'low':''}" aria-label="Compatibilità ${Math.round(s.total)} su 100"><strong>${Math.round(s.total)}</strong><small>/100</small></span>`;}
 let currentType=null,currentColor=null,waterSource='stagionale';
 function ownedBadge(l){return window.GardaPersonal.has(l)?'<span class="owned-badge">'+(window.GardaPersonal.onlyOwnedEnabled()?'Dalla tua scatola':'Hai questa misura')+'</span>':'';}
 function perType(rows){const seen=new Set();return rows.filter(r=>{const key=window.GardaTechniques.proposalKey(r.l);return !seen.has(key)&&seen.add(key);});}

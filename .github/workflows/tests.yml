@@ -1,0 +1,24 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: JavaScript checks
+        run: for t in tests/*.mjs; do echo "== $t"; node "$t" > /tmp/out.txt || { cat /tmp/out.txt; exit 1; }; head -3 /tmp/out.txt; done
+      - name: Geography checks
+        run: python3 tests/geography.py
+      - name: Every precached file exists
+        run: |
+          grep -oE '"\./[^"]+"' sw.js | tr -d '"' | sed 's/?.*//' | grep -v '^\./$' | while read f; do
+            [ -e "$f" ] || { echo "Missing from repo but listed in sw.js: $f"; exit 1; }
+          done

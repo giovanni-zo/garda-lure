@@ -1,3 +1,4 @@
+# SUPERSEDED by tools/build_garda.py (v7 shore model). Running this would overwrite the v7 depth data.
 """Build a shared geographic mesh for the Garda 2D and 3D views.
 Coastline: OSM relation 8569, ODbL. Bathymetry: explicit schematic surface,
 not a survey, guided by supplied chart references. Preserve source metadata.

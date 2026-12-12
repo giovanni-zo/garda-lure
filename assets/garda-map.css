@@ -1,0 +1,51 @@
+/* Garda Lure v7 map: shore-fishing chart, lake 3D and spot 3D */
+.gm{display:flex;flex-direction:column;gap:12px}
+.gm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gm-switch{display:flex;background:var(--surface-2,#f6faf9);border:1px solid var(--border,#d6e3e6);border-radius:999px;padding:4px}
+.gm-switch button{border:0;background:none;border-radius:999px;padding:8px 14px;font-weight:650;font-size:13px;color:var(--muted,#46606f);cursor:pointer}
+.gm-switch button[aria-selected=true]{background:var(--lake,#0d6585);color:#fff}
+.gm-switch button:disabled{opacity:.45;cursor:not-allowed}
+#gmArea{flex:1;min-width:180px;min-height:38px;border-radius:12px;border:1px solid var(--border,#d6e3e6);background:#fff;padding:0 10px;font-size:13px;color:var(--ink,#0f2d40)}
+.gm-zoom{display:flex;gap:6px}.gm-zoom[hidden]{display:none}
+.gm-zoom button{width:38px;height:38px;border-radius:12px;border:1px solid var(--border,#d6e3e6);background:#fff;font-size:18px;font-weight:700;color:var(--lake,#0d6585);cursor:pointer}
+.gm-stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--border,#d6e3e6);background:#dfe4cf}
+#gmCanvas{display:block;width:100%;cursor:crosshair}
+#gmCanvas:focus-visible{outline:3px solid var(--shallow,#1aa3a0);outline-offset:-3px}
+#gm3dPane{position:relative;height:min(78vh,720px);min-height:460px;background:linear-gradient(#cfe3ea,#eef3ea)}
+#gm3dPane model-viewer{width:100%;height:100%;--poster-color:transparent}
+.gm-loading{position:absolute;inset:auto 0 50% 0;text-align:center;font-weight:650;color:var(--muted,#46606f)}
+.gm-loading[hidden]{display:none}
+.gm-hint{position:absolute;left:12px;top:12px;max-width:70%;background:#ffffffd9;border-radius:10px;padding:6px 10px;font-size:12px;color:var(--ink,#0f2d40);pointer-events:none}
+.gm-compass{position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--border,#d6e3e6);display:grid;place-items:center;font-weight:800;color:#c0392b;box-shadow:0 2px 6px #0002}
+.gm-compass span:before{content:'▲';display:block;font-size:9px;line-height:1;text-align:center}
+.gm-town{background:#ffffffe6;border-radius:8px;padding:2px 7px;font:600 11px system-ui,sans-serif;color:#22352f;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px #0003}
+.gm-tag{background:#e4572e;color:#fff;border-radius:8px;padding:3px 8px;font:700 11px system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px #0004}
+.gm-tag.you{background:var(--lake-deep,#0a3f58)}
+.gm-legend{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#ffffffe8;border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:11px;color:var(--ink,#0f2d40);box-shadow:0 2px 8px #0002}
+.gm-legend strong{width:100%;font-size:11px}
+.gm-legend span{display:flex;align-items:center;gap:4px}
+.gm-legend i{width:16px;height:8px;border-radius:3px;display:inline-block}
+.gm-legend em{width:100%;font-style:normal;color:var(--muted,#46606f)}
+.gm-card{background:var(--surface,#fff);border:1px solid var(--border,#d6e3e6);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.gm-empty{display:flex;flex-direction:column;gap:4px;color:var(--muted,#46606f);font-size:13px}.gm-empty strong{color:var(--ink,#0f2d40);font-size:15px}
+.gm-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.gm-card-head h3{margin:4px 0 0;font-size:20px;color:var(--ink,#0f2d40)}
+.gm-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gm-actions button{border-radius:999px;border:1px solid var(--border,#d6e3e6);background:#fff;color:var(--lake,#0d6585);font-weight:700;font-size:13px;padding:9px 14px;cursor:pointer}
+.gm-actions button.primary{background:var(--lake,#0d6585);border-color:var(--lake,#0d6585);color:#fff}
+.gm-casts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 6px}
+.gm-casts div{background:var(--surface-2,#f6faf9);border:1px solid var(--border,#d6e3e6);border-radius:12px;padding:8px;text-align:center}
+.gm-casts small{display:block;font-size:11px;color:var(--muted,#46606f)}
+.gm-casts strong{display:block;font-size:17px;color:var(--ink,#0f2d40);border-bottom:4px solid var(--c);padding-bottom:3px;margin-top:2px}
+.gm-profile{width:100%;height:auto;max-height:190px;font:10px system-ui,sans-serif;fill:var(--muted,#46606f)}
+.gm-profile .air{fill:#eef6f8}.gm-profile .water{fill:#bfe3ec}.gm-profile .bed{fill:none;stroke:#7a5a33;stroke-width:3}
+.gm-profile .g{stroke:#0f2d4014}.gm-profile .c{stroke:#e4572e;stroke-dasharray:3 3}.gm-profile circle{fill:#e4572e}.gm-profile .you{fill:var(--ink,#0f2d40);font-weight:700}
+.gm-notes{margin:8px 0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--ink,#0f2d40)}
+.gm-feats{display:flex;flex-wrap:wrap;gap:6px}.gm-feats span{background:var(--shallow-soft,#dff3f1);color:#0d6b68;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.gm-warn{font-size:11px;color:var(--muted,#46606f);margin:10px 0 0}
+.gm-source{font-size:11px;color:var(--muted,#46606f);margin:0}
+#bathymetryPanel .map-controls[hidden],#bathymetryPanel .legacy-map-info{display:none}
+@media(max-width:650px){.gm-casts{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.gm-casts strong{font-size:14px}.gm-card{padding:14px}.gm-switch button{padding:8px 10px}.gm-legend{font-size:10px}}
+
+.gm-town.gm-hide{opacity:0;pointer-events:none}
+.gm-town{transition:opacity .15s}

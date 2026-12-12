@@ -1,4 +1,4 @@
-# Garda Lure · versione 9.2
+# Garda Lure · versione 10.7
 
 Interfaccia in italiano per scegliere una tecnica di pesca sul Garda.
 
@@ -30,11 +30,10 @@ Interfaccia in italiano per scegliere una tecnica di pesca sul Garda.
 
 ## Aprire o pubblicare
 
-Dalla cartella principale: `python3 -m http.server 8765 --bind 127.0.0.1`.
-Aprire `http://127.0.0.1:8765/garda_lure_pwa_gps_meteo_v2/`.
-Per pubblicare, caricare l'intera cartella su un hosting statico HTTPS.
-La copia `garda_lure_pwa_gps_meteo_v2 2` è sincronizzata. I vecchi HTML e ZIP
-standalone sono archivi storici, non questa versione.
+Dalla cartella del repository: `python3 -m http.server 8765 --bind 127.0.0.1`,
+poi aprire `http://127.0.0.1:8765/`.
+Per pubblicare, caricare l'intera cartella su un hosting statico HTTPS
+(istruzioni in `README_DEPLOY.md`).
 
 ## Immagini
 
@@ -49,28 +48,31 @@ Le vignette sono SVG dinamici con queste immagini e
 geometrie di amo, piombo, lenza e frecce. Gli scarti di stile precedenti alla
 richiesta low poly non sono inclusi.
 
-## Mappe
+## Mappe (pensate per chi pesca da riva)
 
-Entrambe le viste usano un unico perimetro geografico e un'unica superficie:
+La scheda **Mappa** ha tre viste:
 
-- Costa: OpenStreetMap, relazione 8569, scaricata il 22 ottobre 2026.
-  Fonte: https://www.openstreetmap.org/relation/8569
-- Dati originali: `tools/garda-osm-source.json`; perimetro portabile:
-  `assets/geodata/lake-garda-coast.geojson`.
-- Attribuzione: © OpenStreetMap contributors, ODbL 1.0.
-  https://www.openstreetmap.org/copyright
-- `assets/garda-lake-data.js`: costa, isole e griglia di profondità della vista 2D.
-- `assets/lake-garda-v6.glb`: lo stesso fondale in 3D, con le stesse isobate.
-- `assets/lake-garda-v6-metadata.json`: scala, origine geografica e provenienza.
-- La penisola di Sirmione è parte della costa, non un'isola o un foro artificiale.
-- Le profondità sono una superficie schematica costruita seguendo le forme
-  delle tre immagini fornite (IMG_9074/75/76). Non sono dati C-MAP estratti o un
-  rilievo batimetrico misurato. Non viene riprodotta la carta proprietaria.
-- Rilievo verticale amplificato ×8. Le coordinate 3D sono riferite alla stessa
-  origine e scala in km della vista 2D.
+- **Mappa**: carta 2D con rilievo vero delle montagne, isobate stimate, moli e
+  porti OSM. La fascia colorata lungo la riva indica quanta acqua trovi a 30 m di
+  lancio (sotto 2 m, 2–5, 5–10, oltre 10 m). Tocca la riva per la scheda dello spot.
+- **Lago 3D**: tutto il lago con le montagne (Copernicus DEM) e il fondale, ×2 in
+  verticale, con i nomi dei paesi. Si inquadra da solo anche sullo schermo del telefono.
+- **Spot 3D**: 260 m attorno al punto scelto, con anelli a 10/20/30/40/60 m di
+  lancio e la profondità su ciascuno.
 
-Ricostruzione: `python3 tools/build_lake.py` (richiede NumPy e Matplotlib).
-Il viewer model-viewer locale mantiene la sua licenza Apache 2.0 in `vendor/`.
+La scheda dello spot dà la profondità a 10–60 m, il profilo del fondale, quanto
+lanciare per arrivare a una certa profondità e il tipo di riva. **Usa nei consigli**
+porta zona, struttura, fondale e distanza nel motore dei consigli.
+
+**Le profondità sono stimate.** Non esiste una batimetria aperta del Garda: il rilievo
+multibeam dell'Istituto Idrografico e il database 3D dell'Università Cattolica non
+sono pubblici. Il modello unisce la pendenza delle sponde (Copernicus GLO-30), il tipo
+di riva da OpenStreetMap e i valori pubblicati (346 m max, ecc.). Controlla sempre con
+un piombo. Dettagli, fonti e licenze: [`docs/map-sources.md`](docs/map-sources.md).
+
+Ricostruzione: `python tools/build_garda.py --dem <Copernicus_N45_E010.tif>`
+(NumPy, SciPy, Pillow, tifffile, imagecodecs). Il viewer model-viewer locale mantiene
+la sua licenza Apache 2.0 in `vendor/`.
 
 ## Logica e verifiche
 
@@ -91,6 +93,7 @@ flusso visivo; `assets/garda-map.js` gestisce entrambe le viste geografiche.
 - `node tests/garda-cases.mjs`: 23 controlli su 252 scenari, derivati dal controllo
   dei resoconti: piombatura e lancio, wacky piombato, creature a drop shot,
   persici profondi in estate, trote invernali, attività osservata e crepuscolo.
+- `node tests/temperature.mjs`: 10 controlli su quote e temperatura.
 - `python3 tests/geography.py`: sagoma, Sirmione, isole, griglia e GLB condiviso.
 - Controllata in browser la selezione specie, il catalogo, i dettagli, il cambio
   cromatico e le viste 2D/3D. I controlli non misurano l'efficacia delle catture.
@@ -107,7 +110,7 @@ Regole e fonti: `docs/color-evidence.md`, `docs/presentations.md` e
 `docs/garda-field-checks.md`.
 Prompt e asset: `assets/illustrations/prompts.json` e `v8-prompts.json`.
 Gli asset visitati vengono conservati offline; il nucleo dell'app e il modello
-sono precache. Il service worker aggiorna gli asset con versione 9.2.
+sono precache. Il service worker aggiorna gli asset quando cambia `CACHE_NAME` in `sw.js`.
 
 ## Correzioni 9.1
 
@@ -129,3 +132,25 @@ condividono una sola riga. Ogni tipo sceglie la misura migliore per lo scenario,
 con score e guida propri; il confronto misure espande le alternative dello
 stesso tipo. La scheda conserva montaggio e forma cambiando dimensione.
 La scelta resta automatica. Le combinazioni incompatibili non vengono create.
+
+## Novità 10.x
+
+- **La mia scatola**: le esche che possiedi (tipo, misura, colore), con
+  l'opzione di usare solo quelle nei consigli. **Catture**: schede cattura e
+  traguardi. Dettagli in `docs/personal-fishing.md`.
+- 10.7, motore: la temperatura dell'acqua sposta davvero le quote. Black bass
+  sotto 12 °C su scalini 5–10 m; trota con superficie oltre 18 °C sotto il
+  termoclino (12–25 m, spesso fuori portata da riva); persico estivo nelle ore
+  di sole su sassaie 2–7 m; aspio e cavedano più bassi in acqua fredda. Le
+  transizioni sono graduali. Prima la quota cambiava di circa 1 m in tutto l'anno.
+  Controlli in `tests/temperature.mjs`.
+- 10.7, meteo: l'aria stimata segue una curva giornaliera tra minime e massime
+  tipiche del Garda (luglio alle 7: circa 18 °C, non più 30 °C) e all'avvio
+  segue stagione e zona, senza sovrascrivere Open-Meteo o valori manuali.
+- 10.7, aspetto: nuova palette in `assets/theme.css` (blu lago, turchese dei
+  bassi fondali, limone di Limone per la prima scelta, oliva per score alti,
+  terracotta per score bassi e avvisi), card più leggibili, testi minimi 11 px.
+  Su schermi stretti il pulsante “Vedi i consigli” porta alle esche suggerite.
+  Caselle con etichette cliccabili.
+- I test girano su GitHub a ogni push (`.github/workflows/tests.yml`), con un
+  controllo che ogni file precache in `sw.js` esista.
